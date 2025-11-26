@@ -1,0 +1,19 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include palconew_customization_app *.css
+recursive-include palconew_customization_app *.csv
+recursive-include palconew_customization_app *.html
+recursive-include palconew_customization_app *.ico
+recursive-include palconew_customization_app *.js
+recursive-include palconew_customization_app *.json
+recursive-include palconew_customization_app *.md
+recursive-include palconew_customization_app *.png
+recursive-include palconew_customization_app *.py
+recursive-include palconew_customization_app *.svg
+recursive-include palconew_customization_app *.txt
+recursive-exclude palconew_customization_app *.pyc
+
