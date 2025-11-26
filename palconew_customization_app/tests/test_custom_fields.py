@@ -63,10 +63,11 @@ class TestCustomFields(unittest.TestCase):
     def test_customer_fields_count(self):
         """Test Customer has correct number of custom fields"""
         fields = get_customer_fields()
+        # NOTE: Originally 6, but 3 child customer fields removed (DocType doesn't exist)
         self.assertEqual(
             len(fields),
-            6,
-            f"Expected 6 Customer fields, got {len(fields)}"
+            3,
+            f"Expected 3 Customer fields, got {len(fields)}"
         )
 
     def test_item_fields_count(self):
@@ -137,10 +138,11 @@ class TestCustomFields(unittest.TestCase):
         total = sum(
             len(fields) for fields in self.custom_fields_config.values()
         )
+        # NOTE: Originally 33, but 3 child customer fields removed (DocType doesn't exist)
         self.assertEqual(
             total,
-            33,
-            f"Expected total of 33 custom fields, got {total}"
+            30,
+            f"Expected total of 30 custom fields, got {total}"
         )
 
     def test_all_fields_have_required_properties(self):
@@ -203,16 +205,15 @@ class TestCustomFields(unittest.TestCase):
         # Test customer code field
         self.assertIn("custom_customer_code", fields)
         
-        # Test child customers table
-        self.assertIn("custom_child_customers", fields)
-        self.assertEqual(
-            fields["custom_child_customers"]["fieldtype"],
-            "Table"
-        )
-        self.assertEqual(
-            fields["custom_child_customers"]["options"],
-            "Child Customers"
-        )
+        # Test english name field
+        self.assertIn("custom_english_name", fields)
+        self.assertTrue(fields["custom_english_name"].get("in_list_view"))
+        
+        # NOTE: Child customer fields commented out - require Child Customers DocType
+        # If that DocType is created, uncomment these tests:
+        # self.assertIn("custom_child_customers", fields)
+        # self.assertEqual(fields["custom_child_customers"]["fieldtype"], "Table")
+        # self.assertEqual(fields["custom_child_customers"]["options"], "Child Customers")
 
     def test_item_specific_fields(self):
         """Test specific Item custom fields"""
