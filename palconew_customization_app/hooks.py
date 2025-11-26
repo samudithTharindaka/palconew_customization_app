@@ -211,9 +211,10 @@ fixtures = [
                     "Sales Invoice-custom_order_type",
                     
                     # Customer
-                    "Customer-custom_add_child_custoemrs",
-                    "Customer-custom_child_customers",
-                    "Customer-custom_child_customer",
+                    # NOTE: Child customer fields commented out - require Child Customers DocType
+                    # "Customer-custom_add_child_custoemrs",
+                    # "Customer-custom_child_customers",
+                    # "Customer-custom_child_customer",
                     "Customer-custom_english_name",
                     "Customer-custom_customer_code",
                     "Customer-custom_arabic_name",
