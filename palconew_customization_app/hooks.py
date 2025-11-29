@@ -196,6 +196,19 @@ after_sync = "palconew_customization_app.install.after_sync"
 # --------
 # Fixtures are used to load data into the database during installation
 fixtures = [
+    # Child Customers DocType (must be loaded before custom fields)
+    {
+        "dt": "DocType",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Child Customers"
+                ]
+            ]
+        ]
+    },
     {
         "dt": "Custom Field",
         "filters": [
@@ -211,13 +224,12 @@ fixtures = [
                     "Sales Invoice-custom_order_type",
                     
                     # Customer
-                    # NOTE: Child customer fields commented out - require Child Customers DocType
-                    # "Customer-custom_add_child_custoemrs",
-                    # "Customer-custom_child_customers",
-                    # "Customer-custom_child_customer",
-                    "Customer-custom_english_name",
-                    "Customer-custom_customer_code",
+                    "Customer-custom_child_customer",
+                    "Customer-custom_add_child_custoemrs",
+                    "Customer-custom_child_customers",
                     "Customer-custom_arabic_name",
+                    "Customer-custom_customer_code",
+                    "Customer-custom_english_name",
                     
                     # Item
                     "Item-custom_grade_selection",

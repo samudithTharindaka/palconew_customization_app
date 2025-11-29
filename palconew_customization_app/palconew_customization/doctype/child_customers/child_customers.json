@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "child_customer_name",
+  "arabic_child_customer_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "child_customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Child Customer Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "arabic_child_customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Arabic Child Customer Name",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Palconew Customization",
+ "name": "Child Customers",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

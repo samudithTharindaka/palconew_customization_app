@@ -87,28 +87,25 @@ def get_sales_invoice_fields():
 def get_customer_fields():
     """Custom fields for Customer DocType"""
     return [
-        # NOTE: Child Customer tab and table fields are commented out
-        # because the "Child Customers" DocType doesn't exist in this installation.
-        # Uncomment and install after creating the Child Customers DocType if needed.
-        # {
-        #     "fieldname": "custom_child_customer",
-        #     "label": "Child Customer",
-        #     "fieldtype": "Tab Break",
-        #     "insert_after": "portal_users"
-        # },
-        # {
-        #     "fieldname": "custom_add_child_custoemrs",
-        #     "label": "Add Child Customers",
-        #     "fieldtype": "Section Break",
-        #     "insert_after": "custom_child_customer"
-        # },
-        # {
-        #     "fieldname": "custom_child_customers",
-        #     "label": "Child Customers",
-        #     "fieldtype": "Table",
-        #     "insert_after": "custom_add_child_custoemrs",
-        #     "options": "Child Customers"
-        # },
+        {
+            "fieldname": "custom_child_customer",
+            "label": "Child Customer",
+            "fieldtype": "Tab Break",
+            "insert_after": "portal_users"
+        },
+        {
+            "fieldname": "custom_add_child_custoemrs",
+            "label": "Add Child Customers",
+            "fieldtype": "Section Break",
+            "insert_after": "custom_child_customer"
+        },
+        {
+            "fieldname": "custom_child_customers",
+            "label": "Child Customers",
+            "fieldtype": "Table",
+            "insert_after": "custom_add_child_custoemrs",
+            "options": "Child Customers"
+        },
         {
             "fieldname": "custom_arabic_name",
             "label": "Arabic Name",
