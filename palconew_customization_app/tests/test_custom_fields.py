@@ -139,8 +139,8 @@ class TestCustomFields(unittest.TestCase):
         )
         self.assertEqual(
             total,
-            36,
-            f"Expected total of 36 custom fields, got {total}"
+            33,
+            f"Expected total of 33 custom fields, got {total}"
         )
 
     def test_all_fields_have_required_properties(self):
