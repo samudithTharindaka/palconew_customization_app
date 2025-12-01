@@ -440,6 +440,52 @@ class TestCustomFieldsInDatabase(unittest.TestCase):
             )
 
 
+class TestUninstallFunctionality(unittest.TestCase):
+    """
+    Test suite for verifying uninstall functionality
+    """
+
+    def test_uninstall_module_exists(self):
+        """Test that uninstall module exists"""
+        try:
+            from palconew_customization_app import uninstall
+            self.assertTrue(hasattr(uninstall, 'before_uninstall'))
+            self.assertTrue(hasattr(uninstall, 'after_uninstall'))
+        except ImportError:
+            self.fail("Uninstall module not found")
+
+    def test_uninstall_hooks_configured(self):
+        """Test that uninstall hooks are properly configured in hooks.py"""
+        from palconew_customization_app import hooks
+        
+        # Check if hooks are defined (not commented out)
+        self.assertTrue(
+            hasattr(hooks, 'before_uninstall'),
+            "before_uninstall hook not configured in hooks.py"
+        )
+        self.assertTrue(
+            hasattr(hooks, 'after_uninstall'),
+            "after_uninstall hook not configured in hooks.py"
+        )
+        
+        # Verify they point to the right functions
+        self.assertEqual(
+            hooks.before_uninstall,
+            "palconew_customization_app.uninstall.before_uninstall"
+        )
+        self.assertEqual(
+            hooks.after_uninstall,
+            "palconew_customization_app.uninstall.after_uninstall"
+        )
+
+    def test_uninstall_functions_are_callable(self):
+        """Test that uninstall functions can be imported and are callable"""
+        from palconew_customization_app.uninstall import before_uninstall, after_uninstall
+        
+        self.assertTrue(callable(before_uninstall))
+        self.assertTrue(callable(after_uninstall))
+
+
 def run_tests():
     """Helper function to run all tests"""
     # Create test suite
@@ -449,6 +495,7 @@ def run_tests():
     # Add all test classes
     suite.addTests(loader.loadTestsFromTestCase(TestCustomFields))
     suite.addTests(loader.loadTestsFromTestCase(TestCustomFieldsInDatabase))
+    suite.addTests(loader.loadTestsFromTestCase(TestUninstallFunctionality))
     
     # Run tests
     runner = unittest.TextTestRunner(verbosity=2)

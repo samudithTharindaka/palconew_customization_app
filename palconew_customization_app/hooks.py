@@ -70,8 +70,8 @@ after_sync = "palconew_customization_app.install.after_sync"
 # Uninstallation
 # ------------
 
-# before_uninstall = "palconew_customization_app.uninstall.before_uninstall"
-# after_uninstall = "palconew_customization_app.uninstall.after_uninstall"
+before_uninstall = "palconew_customization_app.uninstall.before_uninstall"
+after_uninstall = "palconew_customization_app.uninstall.after_uninstall"
 
 # Desk Notifications
 # -------------------
